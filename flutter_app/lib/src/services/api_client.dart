@@ -7,15 +7,6 @@ class ApiClient {
     http.Client? httpClient,
     String? baseUrl,
   })  : _httpClient = httpClient ?? http.Client(),
-        _baseUrl = baseUrl ?? const String.fromEnvironment('API_BASE_URL', defaultValue: 'http://localhost:8080');
-
-  final http.Client _httpClient;
-  final String _baseUrl;
-
-  Uri _resolve(String path, [Map<String, dynamic>? queryParameters]) {
-    final sanitized = path.startsWith('/') ? path : '/$path';
-    return Uri.parse(_baseUrl + sanitized).replace(queryParameters: queryParameters);
-  }
 
   Future<http.Response> post(
     String path, {
