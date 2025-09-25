@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:http/http.dart' as http;
 
 class ApiClient {
@@ -8,35 +7,6 @@ class ApiClient {
     http.Client? httpClient,
     String? baseUrl,
   })  : _httpClient = httpClient ?? http.Client(),
-        _baseUri = _normalizeBaseUri(
-          baseUrl ?? const String.fromEnvironment('API_BASE_URL', defaultValue: 'http://localhost:8080'),
-        );
-
-  final http.Client _httpClient;
-  final Uri _baseUri;
-
-  static Uri _normalizeBaseUri(String url) {
-    final uri = Uri.parse(url);
-    if (!kIsWeb && (uri.host == 'localhost' || uri.host == '127.0.0.1')) {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.android:
-          return uri.replace(host: '10.0.2.2');
-        case TargetPlatform.iOS:
-        case TargetPlatform.macOS:
-        case TargetPlatform.windows:
-        case TargetPlatform.linux:
-        case TargetPlatform.fuchsia:
-          return uri;
-      }
-    }
-    return uri;
-  }
-
-  Uri _resolve(String path, [Map<String, dynamic>? queryParameters]) {
-    final sanitized = path.startsWith('/') ? path : '/$path';
-    final resolved = _baseUri.resolve(sanitized);
-    return resolved.replace(queryParameters: queryParameters);
-  }
 
   Future<http.Response> post(
     String path, {

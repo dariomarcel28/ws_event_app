@@ -22,9 +22,7 @@ Aplicación Flutter que consume el backend de eventos incluido en este repositor
    flutter pub get
    ```
 
-3. La app detecta automáticamente si se está ejecutando en un emulador Android y reemplaza `localhost` por `10.0.2.2`, por lo que no necesitas hacer configuraciones adicionales cuando corres el backend en tu máquina.
-
-4. (Opcional) Si tu backend está en otra URL, puedes sobreescribirla al compilar ejecutando:
+3. (Opcional) Si tu backend está en otra URL, puedes sobreescribirla al compilar ejecutando:
 
    ```bash
    flutter run --dart-define=API_BASE_URL=http://192.168.0.10:8080
